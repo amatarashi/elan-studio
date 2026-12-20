@@ -1,0 +1,186 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  padding: 0;
+  width: min(560px, 96vw);
+  max-height: 94dvh;
+  animation: rise 0.3s var(--ease);
+}
+dialog::backdrop {
+  background: #000c;
+}
+.inside {
+  padding: 38px;
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 26px;
+  z-index: 2;
+  background: var(--bg);
+}
+dialog h2 {
+  font-size: clamp(35px, 4vw, 48px);
+}
+dialog p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+form,
+label {
+  display: grid;
+  gap: 12px;
+}
+label {
+  gap: 5px;
+  font-size: 14px;
+  color: var(--soft);
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: 9px;
+  color: var(--text);
+  font: 16px "Manrope Variable";
+  border-radius: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+[role="alert"] {
+  color: #942f22;
+}
+.menu,
+.lightbox {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--bg);
+}
+.menu nav {
+  flex-direction: column;
+  align-items: start;
+  font: 500 clamp(34px, 6svh, 64px) var(--serif);
+  gap: 0;
+  margin: 5vh 0;
+}
+.menu nav a {
+  animation: rise 0.4s var(--ease) backwards;
+}
+.menu nav a:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.menu nav a:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.menu nav a:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.menu nav a:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.menu nav a:nth-child(6) {
+  animation-delay: 0.2s;
+}
+.lightbox .inside {
+  padding: 0;
+}
+.lightbox img {
+  height: 85dvh;
+  object-fit: contain;
+  background: none;
+  animation: fade 0.4s;
+}
+.lightbox .controls {
+  justify-content: center;
+  height: 15dvh;
+  padding: 0 12px;
+  text-align: center;
+}
+.lightbox button {
+  flex-shrink: 0;
+}
+.skeleton {
+  height: 90vh;
+  background: var(--surface);
+  margin: 120px 6vw;
+}
+
+dialog:not(.lightbox, .menu) {
+  border-radius: 20px;
+}
+input,
+select,
+textarea {
+  border-radius: 9px;
+}
+.menu nav a {
+  padding: 8px 0;
+}
+.menu .inside {
+  min-height: 100dvh;
+  background: linear-gradient(110deg, #f4efe6 40%, #e0cdb7);
+}
+@media (max-width: 767px) {
+  .inside {
+    padding: 32px 18px;
+  }
+  .pair {
+    gap: 6px;
+  }
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 380px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+dialog::backdrop {
+  background: #241a16ac;
+  transition: background 0.19s;
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background: transparent;
+  }
+}
+dialog.closing::backdrop {
+  background: transparent;
+}
+input,
+textarea,
+select {
+  transition:
+    border-color 0.28s,
+    background-color 0.28s;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--mocha);
+  background-color: var(--surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop {
+    transition: none;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+preview*.jpg
+.taste-skill/
+
+tmp/
+
+screens/
+.env*
