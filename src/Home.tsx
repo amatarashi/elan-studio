@@ -22,7 +22,7 @@ function Hero() {
       </picture>
       <div className="opening-copy">
         <small>
-          ÉLAN BEAUTY STUDIO <i /> Минск
+          ÉLAN BEAUTY STUDIO <span>Минск</span>
         </small>
         <h1>
           Красота <em>начинается здесь.</em>

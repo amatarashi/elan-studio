@@ -37,11 +37,6 @@
   gap: 18px;
   align-items: center;
 }
-.opening-copy small i {
-  width: 50px;
-  height: 1px;
-  background: var(--gold);
-}
 .opening h1 {
   font-size: min(9.8vw, 15svh, 180px);
   letter-spacing: -0.05em;
@@ -734,9 +729,6 @@
   .opening-copy small {
     gap: 10px;
     font-size: 9px;
-  }
-  .opening-copy small i {
-    width: 24px;
   }
   .opening h1 {
     font-size: clamp(60px, 16.9vw, 95px);
