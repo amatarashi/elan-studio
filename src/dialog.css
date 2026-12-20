@@ -114,6 +114,17 @@ textarea {
   padding: 0 12px;
   text-align: center;
 }
+.lightbox .controls button {
+  transition:
+    background-color 0.24s,
+    color 0.24s;
+}
+@media (hover: hover) {
+  .lightbox .controls button:hover {
+    background: var(--espresso);
+    color: var(--surface);
+  }
+}
 .lightbox button {
   flex-shrink: 0;
 }

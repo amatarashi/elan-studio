@@ -230,6 +230,9 @@
 .visit article img {
   height: 60vw;
 }
+.visit article:last-of-type img {
+  object-position: 79% 44%;
+}
 .visit article div {
   padding: 30px 0;
 }
@@ -286,7 +289,13 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #170f0ae8, #170e0970 62%, #120b071f);
+    background: linear-gradient(
+      90deg,
+      #170f0af2,
+      #170f0aba 33%,
+      #170e0952 68%,
+      #120b071f
+    );
   }
   .visit article div {
     position: absolute;
@@ -435,6 +444,29 @@
 .gallery button img {
   object-position: 50% 32%;
 }
+.gallery img,
+.lightbox img {
+  filter: saturate(0.82) sepia(0.17) brightness(0.98);
+}
+.gallery img[src$="/247322.webp"],
+.lightbox img[src$="/247322.webp"] {
+  filter: sepia(0.31) saturate(0.87) brightness(1.05) contrast(0.94);
+}
+@media (min-width: 768px) {
+  .gallery:has(button:nth-child(3)) button:first-child {
+    grid-column: span 5;
+    aspect-ratio: 1.15;
+  }
+  .gallery:has(button:nth-child(3)) button:nth-child(2) {
+    grid-column: span 3;
+    align-self: center;
+    aspect-ratio: 0.94;
+  }
+  .gallery button:nth-child(3) {
+    align-self: end;
+    aspect-ratio: 0.86;
+  }
+}
 .gallery button.seen {
   animation: unfold 0.75s var(--ease);
 }
@@ -505,6 +537,20 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 4vw;
+}
+.address .demo-note {
+  grid-column: 2 / -1;
+  border-top: 1px solid var(--taupe);
+}
+.demo-note p {
+  margin: 18px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+@media (max-width: 899px) {
+  .address .demo-note {
+    grid-column: 1 / -1;
+  }
 }
 .address h3 {
   padding-top: 18px;
@@ -795,6 +841,14 @@
     grid-column: span 12;
     aspect-ratio: 1.65;
   }
+  .selected .gallery button:nth-child(2) {
+    grid-column: span 5;
+    align-self: center;
+  }
+  .selected .gallery button:nth-child(3) {
+    grid-column: span 7;
+    aspect-ratio: 1;
+  }
   .character,
   .invitation,
   .address {
@@ -907,7 +961,7 @@ img[src$="/3373715.webp"] {
   align-items: center;
   gap: 2%;
   position: relative;
-  padding: 4.7vw 0;
+  padding: 3.3vw 0;
 }
 .principle:after {
   content: "";
@@ -997,7 +1051,7 @@ img[src$="/3373715.webp"] {
   .principle {
     grid-template-columns: 7% 1fr;
     gap: 16px;
-    padding: 38px 0;
+    padding: 28px 0;
   }
   .principle p {
     grid-column: 2;

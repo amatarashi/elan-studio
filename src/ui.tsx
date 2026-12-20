@@ -17,6 +17,9 @@ const photoWidths: Record<number, number> = {
   12: 764,
   13: 1254,
   14: 1254,
+  15: 1672,
+  16: 1672,
+  17: 1254,
 };
 export function Photo({
   id,
