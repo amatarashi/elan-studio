@@ -4,13 +4,13 @@
   --ink: #161310;
 }
 .opening {
-  min-height: max(700px, 100svh);
+  min-height: max(700px, calc(100 * var(--screen-unit, 1svh)));
   display: flex;
   align-items: flex-end;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 140px 7vw clamp(78px, 11svh, 155px);
+  padding: 140px 7vw clamp(78px, calc(11 * var(--screen-unit, 1svh)), 155px);
   background: var(--ink);
   color: var(--surface);
 }
@@ -38,11 +38,10 @@
   align-items: center;
 }
 .opening h1 {
-  font-size: min(9.8vw, 15svh, 180px);
+  font-size: min(9.8vw, calc(15 * var(--screen-unit, 1svh)), 180px);
   letter-spacing: -0.05em;
   line-height: 0.98;
   margin: 24px 0;
-  animation: rise 0.95s var(--ease);
 }
 .opening em,
 .character em,
@@ -54,20 +53,17 @@
 .opening em {
   font-size: 0.87em;
   color: #faecda;
-  animation: rise 1s 0.13s backwards var(--ease);
 }
 .opening p {
   color: #f2e7d8;
   max-width: 38ch;
   line-height: 1.55;
   font-size: clamp(16px, 1.3vw, 21px);
-  animation: rise 0.85s 0.22s backwards var(--ease);
 }
 .opening .btn {
   background: var(--surface);
   color: var(--dark);
   padding-inline: 28px;
-  animation: rise 0.8s 0.33s backwards var(--ease);
 }
 .scroll-cue {
   position: absolute;
@@ -81,7 +77,7 @@
 }
 .scroll-cue i {
   width: 1px;
-  height: 9svh;
+  height: calc(9 * var(--screen-unit, 1svh));
   background: var(--gold);
   transition: height 0.4s;
 }
@@ -242,7 +238,7 @@
 .stage-nav {
   display: none;
 }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) and (min-height: 570px) {
+@media (min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-height: 570px) {
   .visit {
     height: 205svh;
     position: relative;
@@ -250,7 +246,7 @@
   .visit-stage {
     position: sticky;
     top: 0;
-    height: 100svh;
+    height: calc(100 * var(--screen-unit, 1svh));
     padding: 0;
   }
   .visit h2 {
@@ -335,9 +331,6 @@
   margin: 4vw 0 2vw;
   align-items: start;
 }
-.portraits article.seen {
-  animation: unfold 0.75s var(--ease);
-}
 .portraits article:nth-child(even) {
   margin-top: 4vw;
 }
@@ -402,7 +395,7 @@
   aspect-ratio: 0.7;
 }
 .profiles .frame {
-  max-height: 80svh;
+  max-height: calc(80 * var(--screen-unit, 1svh));
 }
 .profiles article p + p {
   border-top: 1px solid var(--line);
@@ -461,9 +454,6 @@
     align-self: end;
     aspect-ratio: 0.86;
   }
-}
-.gallery button.seen {
-  animation: unfold 0.75s var(--ease);
 }
 @keyframes unfold {
   from {
@@ -573,7 +563,7 @@
   }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .panorama {
       animation: move-camera linear both;
@@ -714,9 +704,9 @@
 }
 @media (max-width: 767px) {
   .opening {
-    min-height: max(610px, 100svh);
+    min-height: max(610px, calc(100 * var(--screen-unit, 1svh)));
     align-items: flex-end;
-    padding: 112px 6vw 13svh;
+    padding: 112px 6vw calc(13 * var(--screen-unit, 1svh));
   }
   .opening:before {
     background: linear-gradient(
@@ -747,7 +737,7 @@
     flex-direction: row-reverse;
     left: 6%;
     right: auto;
-    bottom: 4svh;
+    bottom: calc(4 * var(--screen-unit, 1svh));
     padding: 10px 0;
   }
   .scroll-cue i {
@@ -980,11 +970,8 @@ img[src$="/3373715.webp"] {
 .principle:nth-child(odd) h2 {
   font-style: italic;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .essay.seen h2 {
-      animation: none;
-    }
     .essay h2 span,
     .essay h2 em {
       display: block;

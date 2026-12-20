@@ -172,7 +172,7 @@ function Visit() {
   const [active, set] = useState(0);
   useEffect(() => {
     const media = matchMedia(
-      "(min-width: 900px) and (min-height:570px) and (prefers-reduced-motion:no-preference)",
+      "(min-width: 900px) and (pointer: fine) and (min-height:570px) and (prefers-reduced-motion:no-preference)",
     );
     const el = ref.current!;
     function update() {

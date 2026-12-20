@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node check.mjs && node flow.mjs && node motion.mjs && node photos.mjs && node experience.mjs"
+    "test": "node check.mjs && node flow.mjs && node motion.mjs && node photos.mjs && node experience.mjs && node mobile.mjs"
   },
   "keywords": [],
   "author": "",

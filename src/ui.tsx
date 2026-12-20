@@ -210,15 +210,21 @@ export function ServiceImage({
 }) {
   return (
     <div className={catalog ? "catalog-image" : "service-image"}>
-      {covers.map((id, i) => (
-        <div
-          className={active === i ? "show" : ""}
-          aria-hidden={active !== i}
-          key={id}
-        >
-          <Photo id={id} alt={categories[i]} eager={catalog && active === i} />
-        </div>
-      ))}
+      {covers.map((id, i) =>
+        catalog && i !== active ? null : (
+          <div
+            className={active === i ? "show" : ""}
+            aria-hidden={active !== i}
+            key={id}
+          >
+            <Photo
+              id={id}
+              alt={categories[i]}
+              eager={catalog && active === i}
+            />
+          </div>
+        ),
+      )}
     </div>
   );
 }

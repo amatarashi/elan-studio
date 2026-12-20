@@ -30,6 +30,18 @@ try {
   await p.waitForTimeout(1200);
   console.log("wheel", midway, await y());
   assert.ok(midway > 0 && midway < (await y()));
+  await p.mouse.wheel(0, 980);
+  await p.waitForFunction(() => scrollY > 630);
+  await p.mouse.wheel(0, -120);
+  await p.waitForFunction(() =>
+    document.documentElement.classList.contains("lenis-scrolling"),
+  );
+  const turningPoint = await y();
+  await p.waitForTimeout(170);
+  assert.ok(
+    (await y()) < turningPoint,
+    "Wheel reversal should cancel forward momentum",
+  );
   for (const path of [
     "/services",
     "/services",

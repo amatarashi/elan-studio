@@ -20,7 +20,7 @@ export function Services() {
         />
         <div className="catalog">
           <ServiceImage active={group} catalog />
-          <div className="catalog-list" key={group}>
+          <div className="catalog-list">
             {services.map(
               (x, i) =>
                 x.group === group && (

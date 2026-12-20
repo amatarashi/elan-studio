@@ -41,7 +41,7 @@ try {
     await scroll(".essay h2", 750);
     const start = await css(".essay h2 span", "clipPath");
     await scroll(".essay h2", 250);
-    assert.notEqual(start, await css(".essay h2 span", "clipPath"));
+    assert.equal(start === (await css(".essay h2 span", "clipPath")), mobile);
     for (const i of [3, 4]) {
       const button = p.locator(".choice").nth(i);
       if (mobile) await button.tap();
@@ -106,9 +106,9 @@ try {
     await scroll(".principle", 710);
     const before = await css(".principle:first-of-type h2", "transform");
     await scroll(".principle", 300);
-    assert.notEqual(
-      before,
-      await css(".principle:first-of-type h2", "transform"),
+    assert.equal(
+      before === (await css(".principle:first-of-type h2", "transform")),
+      mobile,
     );
     await p.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(

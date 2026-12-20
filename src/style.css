@@ -324,7 +324,34 @@ footer button {
 }
 .inner {
   padding-top: clamp(144px, 12vw, 216px);
-  min-height: 85svh;
+  min-height: calc(85 * var(--screen-unit, 1svh));
+}
+/* Keep the final layout while the first screen is being decoded. */
+main[aria-busy] :is(.opening, .aboutHero, .inner) {
+  pointer-events: none;
+}
+main[aria-busy] :is(.opening, .aboutHero, .inner) > * {
+  visibility: hidden;
+}
+main[aria-busy]
+  .inner
+  :is(
+    h1,
+    .filters button,
+    .catalog-image,
+    .catalog article,
+    .gallery button,
+    .profiles .frame,
+    .profiles h2
+  ) {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px 0;
+    visibility: visible;
+    background: #e7ded2;
+  }
 }
 .filters {
   display: flex;
@@ -361,7 +388,7 @@ footer button {
   background: #241a167d;
 }
 .aboutHero {
-  min-height: 78svh;
+  min-height: calc(78 * var(--screen-unit, 1svh));
 }
 .aboutHero h1 {
   max-width: 12em;
@@ -399,21 +426,6 @@ footer button {
   from {
     transform: scale(1.055);
   }
-}
-@keyframes reveal {
-  from {
-    clip-path: inset(0 0 9%);
-    opacity: 0.5;
-  }
-}
-.catalog-list {
-  animation: fade 0.5s var(--ease);
-}
-.seen > .frame {
-  animation: reveal 0.8s var(--ease);
-}
-.seen h2 {
-  animation: rise 0.6s var(--ease);
 }
 @media (hover: hover) {
   .btn:hover {
@@ -501,7 +513,9 @@ footer button {
   }
   header,
   header.compact {
+    position: sticky;
     height: 72px;
+    margin-bottom: -72px;
     gap: 12px;
   }
   header > .btn {

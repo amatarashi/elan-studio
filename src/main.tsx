@@ -29,13 +29,9 @@ import "./scenes.css";
 import { pages } from "./data";
 import { Book, Modal } from "./ui";
 import Home from "./Home";
+import { Services, About, Masters, Portfolio, Contacts } from "./Pages";
 const Booking = lazy(() => import("./Booking"));
-const routes = [
-  Home,
-  ...(["Services", "About", "Masters", "Portfolio", "Contacts"] as const).map(
-    (name) => lazy(async () => ({ default: (await import("./Pages"))[name] })),
-  ),
-];
+const routes = [Home, Services, About, Masters, Portfolio, Contacts];
 function Logo() {
   const { pathname } = useLocation();
   return (
@@ -139,25 +135,6 @@ function Content({ Page }: { Page: React.ComponentType }) {
       document
         .querySelector("meta[" + key + "]")
         ?.setAttribute("content", value);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            entry.target.classList.add("seen");
-            observer.unobserve(entry.target);
-          }
-      },
-      { rootMargin: "0px 0px 30px" },
-    );
-    document
-      .querySelectorAll(
-        "section.wrap, .profiles article, .gallery button, .portraits article, .principle",
-      )
-      .forEach((el) => observer.observe(el));
-    return () => {
-      observer.disconnect();
-    };
   }, [pathname]);
   useLayoutEffect(() => {
     if (action === "POP" && positions.has(key)) go(positions.get(key)!, true);
@@ -178,6 +155,39 @@ function Content({ Page }: { Page: React.ComponentType }) {
     remember();
     return () => window.removeEventListener("scroll", remember);
   }, [key]);
+  useLayoutEffect(() => {
+    const main = document.querySelector("main")!;
+    // Only the first visible frame should wait for its media, never the whole page.
+    const images = Array.from(main.querySelectorAll("img")).filter((img) => {
+      const rect = img.getBoundingClientRect();
+      return (
+        rect.top < innerHeight &&
+        rect.bottom > 0 &&
+        rect.width > 0 &&
+        !img.closest('[aria-hidden="true"]')
+      );
+    });
+    if (
+      images.every((img) => img.complete) &&
+      document.fonts.status === "loaded"
+    )
+      return;
+    main.setAttribute("aria-busy", "true");
+    const reveal = () => {
+      clearTimeout(limit);
+      main.removeAttribute("aria-busy");
+    };
+    // A stalled request must not keep the text or controls hidden.
+    const limit = window.setTimeout(reveal, 1800);
+    Promise.allSettled([
+      document.fonts.ready,
+      ...images.map((img) => {
+        img.loading = "eager";
+        return img.decode();
+      }),
+    ]).then(reveal);
+    return reveal;
+  }, [pathname]);
   return <Page />;
 }
 function App() {
